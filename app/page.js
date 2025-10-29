@@ -1,95 +1,43 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useDispatch, useSelector } from "react-redux";
+import { increment, decrement,incrementByAmount,decrementByAmount ,setLanguage } from "./GlobalRedux/Features/counter/counterSlice";
+import { useTranslation } from "react-i18next";
+import StatefulDemo from "./Tree";
+import './globals.css';
+import "primereact/resources/themes/lara-light-cyan/theme.css";
+
 
 export default function Home() {
+//useSelector gets the state from store
+  const count = useSelector((state) => state.counter.value); // Access the counter state
+//useDispatch updates the store with the state from a component, as defined by your logic inside the counterslice.js
+  const dispatch = useDispatch();
+  const currentLanguage = useSelector((state) => state.counter.language);
+  const {t,i18n } = useTranslation();
+  const changeLanguage = (lng) => {
+    dispatch(setLanguage(lng));
+    i18n.changeLanguage(lng);
+  };
+
   return (
-    <main className={styles.main}>
-      <div className={styles.description}>
-        <p>
-          Get started by editing&nbsp;
-          <code className={styles.code}>app/page.js</code>
-        </p>
-        <div>
-          <a
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className={styles.vercelLogo}
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
-        </div>
-      </div>
-
-      <div className={styles.center}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
-
-      <div className={styles.grid}>
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Docs <span>-&gt;</span>
-          </h2>
-          <p>Find in-depth information about Next.js features and API.</p>
-        </a>
-
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Learn <span>-&gt;</span>
-          </h2>
-          <p>Learn about Next.js in an interactive course with&nbsp;quizzes!</p>
-        </a>
-
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Templates <span>-&gt;</span>
-          </h2>
-          <p>Explore starter templates for Next.js.</p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Deploy <span>-&gt;</span>
-          </h2>
-          <p>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+    <div>
+          <h1>{t('welcome')}</h1>
+      <p>{t('description')}</p>
+      {currentLanguage === 'en' ? (
+        <button onClick={() => changeLanguage('es')}>Español</button>
+      ) : (
+        <button onClick={() => changeLanguage('en')}>English</button>
+      )}
+      <h1>Counter: {count}</h1> {/* Display the counter state */}
+      <button onClick={() => dispatch(increment())}>Increment</button>
+      <button onClick={() => dispatch(decrement())}>Decrement</button>
+      <button onClick={() => dispatch(incrementByAmount(4))}>increment By Amount</button>
+      <button onClick={() => dispatch(decrementByAmount(4))}>decrement By Amount</button>
+      <h1>
+        heading
+      </h1>
+      <StatefulDemo />
+    </div>
   );
 }
